@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  /* Slytherin forest greens */
+  --color-forest-950: #04120a;
+  --color-forest-900: #0a2214;
+  --color-forest-800: #10321e;
+  --color-forest-700: #1a472a;
+  --color-forest-600: #22603a;
+  --color-forest-500: #2d7a4a;
+  --color-forest-400: #4f9a68;
+  --color-forest-300: #8cc29c;
+  --color-forest-200: #c3dfca;
+
+  /* Parchment beige */
+  --color-beige-50: #fcfaf4;
+  --color-beige-100: #f6f0e2;
+  --color-beige-200: #ece2cb;
+  --color-beige-300: #ddcca8;
+  --color-beige-400: #c8b282;
+  --color-beige-500: #a98f5d;
+
+  /* Brass accent */
+  --color-brass: #c9a24a;
+  --color-brass-light: #e2c57d;
+
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-beige-100 text-forest-900 font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-forest-700 text-beige-100;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brass;
+  }
+}
+
+@utility container-z {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+/* Subtle paper grain over dark sections */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Thin serpentine scale pattern */
+@utility scales {
+  background-image: radial-gradient(circle at 50% 0, transparent 13px, rgb(201 162 74 / 0.12) 14px, transparent 15px);
+  background-size: 28px 16px;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em];
+}
+
+@utility field {
+  @apply w-full rounded-xl border border-beige-300 bg-beige-50 px-3.5 py-2.5 text-sm text-forest-900 transition placeholder:text-forest-900/40 focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 focus:outline-none;
+}
